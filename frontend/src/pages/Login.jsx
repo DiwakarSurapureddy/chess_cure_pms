@@ -84,7 +84,7 @@ export default function Login({ onNavigate, onLoginSuccess, initialEmail = '' })
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-16 sm:py-12 overflow-x-hidden">
+    <div className="relative min-h-screen flex items-center justify-center px-3 sm:px-4 py-14 sm:py-12 overflow-x-hidden">
       {/* ChessCure Logo fixed at TOP-LEFT corner */}
       <div 
         onClick={() => onNavigate && onNavigate('home')}
@@ -116,7 +116,7 @@ export default function Login({ onNavigate, onLoginSuccess, initialEmail = '' })
       <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Login Card */}
-      <div className="relative z-10 w-full max-w-md bg-[#0c1424]/95 border border-slate-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl">
+      <div className="relative z-10 w-full max-w-md bg-[#0c1424]/95 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
         {/* Top glowing line */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 
@@ -230,7 +230,7 @@ export default function Login({ onNavigate, onLoginSuccess, initialEmail = '' })
             </div>
           </div>
 
-          {/* Remember Me */}
+          {/* Remember Me & Forgot Password */}
           <div className="flex items-center justify-between pt-0.5">
             <label className="flex items-center gap-2 cursor-pointer select-none text-xs text-slate-400 hover:text-slate-300">
               <input
@@ -241,6 +241,13 @@ export default function Login({ onNavigate, onLoginSuccess, initialEmail = '' })
               />
               <span>Remember me</span>
             </label>
+            <button
+              type="button"
+              onClick={() => onNavigate && onNavigate('forgot-password')}
+              className="text-xs text-amber-400/90 hover:text-amber-300 hover:underline font-medium transition-colors cursor-pointer"
+            >
+              Forgot password?
+            </button>
           </div>
 
           <button

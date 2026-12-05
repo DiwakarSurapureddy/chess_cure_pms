@@ -199,7 +199,7 @@ export default function Navbar({ activeTab = 'home', onTabChange }) {
                 </div>
               </div>
               {/* Subtitle with diamond ornaments */}
-              <div className="flex items-center gap-1.5 text-[8px] sm:text-[9px] md:text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#d4af37]">
+              <div className="hidden sm:flex items-center gap-1.5 text-[8px] sm:text-[9px] md:text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#d4af37]">
                 <span className="text-amber-500 text-[7px]">◆</span>
                 <span>THINK AHEAD. MOVE SMART.</span>
                 <span className="text-amber-500 text-[7px]">◆</span>
@@ -234,22 +234,6 @@ export default function Navbar({ activeTab = 'home', onTabChange }) {
                 <span className="text-[11px] font-medium tracking-wide mt-1">Home</span>
               </button>
             )}
-
-            {/* 2. Play Chess Tab */}
-            <button
-              onClick={() => handleNavClick('play')}
-              className={`px-3.5 py-1.5 flex flex-col items-center justify-center transition-all group relative ${
-                activeTab === 'play' ? 'text-amber-300 font-bold' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Swords className={`w-4 h-4 group-hover:scale-110 transition-all ${
-                activeTab === 'play' ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-300'
-              }`} />
-              <span className="text-[11px] font-medium tracking-wide mt-1">Play Chess</span>
-              {activeTab === 'play' && (
-                <span className="w-5 h-[2px] nav-active-glow-dash rounded-full mt-1" />
-              )}
-            </button>
 
             {/* 4. Career Tab */}
             <button
@@ -403,14 +387,14 @@ export default function Navbar({ activeTab = 'home', onTabChange }) {
             <div className="relative" ref={profileRef}>
               <button
                 onClick={() => setProfileOpen(!profileOpen)}
-                className="nav-btn-gold-pill px-3.5 sm:px-4 py-1.5 rounded-full flex items-center gap-1.5 text-black font-black text-xs tracking-wider uppercase shadow-md active:scale-95 group focus:outline-none"
+                className="nav-btn-gold-pill px-2.5 sm:px-4 py-1.5 rounded-full flex items-center gap-1 sm:gap-1.5 text-black font-black text-xs tracking-wider uppercase shadow-md active:scale-95 group focus:outline-none max-w-[112px] sm:max-w-none"
                 title="Account & Logging Options"
               >
                 <User className="w-3.5 h-3.5 text-black stroke-[2.5]" />
                 <span className="font-extrabold max-w-[90px] sm:max-w-[120px] truncate">
                   {user ? user.username : 'Sign In'}
                 </span>
-                <ChevronDown className={`w-3.5 h-3.5 text-black stroke-[2.5] transition-transform duration-200 ${profileOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`hidden sm:block w-3.5 h-3.5 text-black stroke-[2.5] transition-transform duration-200 ${profileOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {/* ================= LOGGING / ACCOUNT DROPDOWN ================= */}
@@ -571,18 +555,6 @@ export default function Navbar({ activeTab = 'home', onTabChange }) {
             >
               <Home className="w-4 h-4 text-amber-400" />
               <span>Home</span>
-            </button>
-
-            <button
-              onClick={() => handleNavClick('play')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === 'play'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                  : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
-              }`}
-            >
-              <Swords className="w-4 h-4 text-amber-400" />
-              <span>Play Chess</span>
             </button>
 
             <button

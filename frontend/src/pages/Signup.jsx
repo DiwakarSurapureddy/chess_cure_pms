@@ -189,7 +189,7 @@ export default function Signup({ onNavigate }) {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-16 sm:py-12 overflow-x-hidden">
+    <div className="relative min-h-screen flex items-center justify-center px-3 sm:px-4 py-14 sm:py-12 overflow-x-hidden">
       {/* ChessCure Logo fixed at TOP-LEFT corner */}
       <div
         onClick={() => onNavigate && onNavigate('login')}
@@ -222,7 +222,7 @@ export default function Signup({ onNavigate }) {
       <div className="absolute bottom-1/4 -left-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Registration Card */}
-      <div className="relative z-10 w-full max-w-md bg-[#0c1424]/95 border border-slate-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl">
+      <div className="relative z-10 w-full max-w-md bg-[#0c1424]/95 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
         {/* Top glowing line */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 

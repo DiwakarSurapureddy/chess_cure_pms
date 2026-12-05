@@ -1874,7 +1874,7 @@ export default function Chat({
   // If rendered in-place inside Dashboard in place of chessboard
   if (embedded) {
     return (
-      <div className="w-full h-[620px] max-h-[75vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-[#2a3942]">
+      <div className="w-full h-[calc(100dvh-170px)] max-h-none sm:h-[620px] sm:max-h-[75vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-[#2a3942]">
         {renderConversation()}
 
         {/* Premium ₹5 Modal */}
@@ -2002,7 +2002,7 @@ export default function Chat({
 
   // Full 2-Pane WhatsApp Layout for Chat Page View
   return (
-    <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 py-4 md:py-6 h-[calc(100vh-80px)] min-h-[640px] flex flex-col font-sans">
+    <div className="w-full max-w-7xl mx-auto px-1.5 sm:px-4 py-2 sm:py-4 md:py-6 h-[calc(100dvh-145px)] md:h-[calc(100vh-80px)] min-h-0 md:min-h-[640px] flex flex-col font-sans">
       
       {/* Top Notification Bar: Pending Friend Requests */}
       {pendingRequests.length > 0 && (
@@ -2056,7 +2056,7 @@ export default function Chat({
       )}
 
       {/* Main Two-Pane WhatsApp Container */}
-      <div className="flex-1 flex overflow-hidden rounded-3xl bg-[#090e18] border border-amber-500/30 shadow-2xl relative">
+      <div className="flex-1 min-h-0 flex overflow-hidden rounded-2xl sm:rounded-3xl bg-[#090e18] border border-amber-500/30 shadow-2xl relative">
         
         {/* Left Sidebar: Friends List & Add Friend */}
         <div className={`w-full md:w-80 lg:w-96 border-r border-[#222d34] flex flex-col bg-[#111b21] ${

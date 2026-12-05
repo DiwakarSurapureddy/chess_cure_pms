@@ -207,7 +207,7 @@ export default function Settings({ onNavigate }) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-8 animate-in fade-in duration-300">
+    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-800">
         <button
@@ -220,14 +220,14 @@ export default function Settings({ onNavigate }) {
       </div>
 
       <div className="space-y-1">
-        <h1 className="text-3xl font-extrabold text-white">Platform Settings</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Platform Settings</h1>
         <p className="text-xs text-slate-400">
           Manage your game preferences, sound configuration, and account security.
         </p>
       </div>
 
       {/* Game & Board Preferences */}
-      <div className="rounded-3xl bg-[#0c1424] border border-slate-800 p-6 space-y-6 shadow-xl">
+      <div className="rounded-3xl bg-[#0c1424] border border-slate-800 p-4 sm:p-6 space-y-6 shadow-xl">
         <h3 className="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
           <Sliders className="w-4 h-4" />
           Gameplay Preferences

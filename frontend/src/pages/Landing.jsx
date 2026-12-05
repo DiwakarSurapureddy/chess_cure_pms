@@ -45,7 +45,7 @@ export default function Landing({ onStartGame, onNavigate }) {
   ];
 
   return (
-    <div className="relative min-h-[calc(100vh-80px)] flex flex-col justify-between max-w-7xl mx-auto px-6 pt-4 pb-12 overflow-hidden">
+    <div className="relative min-h-[calc(100vh-80px)] flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pb-12 overflow-hidden">
       {/* Background chess artwork and ambient lighting from teammate */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
         {CHESS_LOGIN_BG && (
@@ -114,7 +114,7 @@ export default function Landing({ onStartGame, onNavigate }) {
                   setActiveCard(mode.id);
                   if (onStartGame) onStartGame(mode.id);
                 }}
-                className={`group relative rounded-2xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between h-48 sm:h-52 ${
+                    className={`group relative rounded-2xl p-4 sm:p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between h-48 sm:h-52 ${
                   isSelected
                     ? 'bg-[#0d1626]/90 border-[1.5px] border-[#e5a93c] shadow-[0_0_25px_-5px_rgba(229,169,60,0.3)]'
                     : 'bg-[#0c1424]/70 border border-[#1a263d]/80 hover:border-slate-600 hover:bg-[#0f192c]'

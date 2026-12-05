@@ -258,7 +258,7 @@ export default function Profile({ onNavigate }) {
   const displayedGames = Array.isArray(careerGames) ? careerGames.slice(0, 10) : [];
 
   return (
-    <div className="relative min-h-[calc(100vh-80px)] py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full animate-fade-in space-y-8">
+    <div className="relative min-h-[calc(100vh-80px)] py-6 sm:py-10 px-3 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full animate-fade-in space-y-6 sm:space-y-8">
       {/* Top Navigation Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
@@ -311,7 +311,7 @@ export default function Profile({ onNavigate }) {
       </div>
 
       {/* Main Profile Header Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0c1524] via-[#0f1b2e] to-[#0d1627] border border-amber-500/30 p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0c1524] via-[#0f1b2e] to-[#0d1627] border border-amber-500/30 p-4 sm:p-8 shadow-2xl">
         <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
         <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">

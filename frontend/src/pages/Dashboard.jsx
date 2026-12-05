@@ -374,7 +374,7 @@ export default function Dashboard({ initialMode = 'computer', onNavigate, onGame
 
   return (
 
-    <div className="w-full max-w-6xl mx-auto px-4 py-6 space-y-4">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4">
 
       {/* Active Online Match Alert Banner (When an online match is active) */}
 
@@ -444,90 +444,32 @@ export default function Dashboard({ initialMode = 'computer', onNavigate, onGame
 
       {/* Top Game Controls Bar: ALWAYS keeps all 3 Mode buttons visible! */}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-3xl bg-[#0c1424] border border-[#d4af37]/35 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-3 sm:p-4 rounded-3xl bg-[#0c1424] border border-[#d4af37]/35 shadow-xl">
 
         
 
-        {/* Left: The 3 Main Game Modes (Always visible!) */}
-
+        {/* Left: Active Game Mode Badge (Only the selected mode is shown) */}
         <div className="flex items-center gap-2 flex-wrap">
+          {mode === 'computer' && (
+            <div className="py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20 select-none">
+              <Bot className="w-4 h-4" />
+              <span>vs Computer</span>
+            </div>
+          )}
 
-          {/* Button 1: vs Computer */}
+          {mode === 'two-player' && (
+            <div className="py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20 select-none">
+              <Users className="w-4 h-4" />
+              <span>Play vs Friends</span>
+            </div>
+          )}
 
-          <button
-
-            onClick={handleSwitchToComputer}
-
-            className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
-
-              mode === 'computer'
-
-                ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20'
-
-                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
-
-            }`}
-
-          >
-
-            <Bot className="w-4 h-4" />
-
-            <span>vs Computer</span>
-
-          </button>
-
-
-
-          {/* Button 2: Play vs Friends (Pass & Play on same screen) */}
-
-          <button
-
-            onClick={handleSwitchToTwoPlayer}
-
-            className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
-
-              mode === 'two-player'
-
-                ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20'
-
-                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
-
-            }`}
-
-          >
-
-            <Users className="w-4 h-4" />
-
-            <span>Play vs Friends</span>
-
-          </button>
-
-
-
-          {/* Button 3: Play Online */}
-
-          <button
-
-            onClick={handleSwitchToOnline}
-
-            className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
-
-              mode === 'online'
-
-                ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20'
-
-                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
-
-            }`}
-
-          >
-
-            <Swords className="w-4 h-4" />
-
-            <span>Play Online</span>
-
-          </button>
-
+          {mode === 'online' && (
+            <div className="py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20 select-none">
+              <Swords className="w-4 h-4" />
+              <span>Play Online</span>
+            </div>
+          )}
         </div>
 
 
