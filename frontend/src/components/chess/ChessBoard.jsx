@@ -1236,7 +1236,7 @@ const ChessBoard = forwardRef(function ChessBoard({
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 py-4">
       {/* ================= MAIN CHESS ARENA (Matches Image 2) ================= */}
-      <div className="flex flex-col items-center">
+      <div className="w-full max-w-[580px] flex flex-col items-center">
 
         {/* Top Header / Opponent Info Bar (Matches Image 2 top bar) */}
         <div className="w-full max-w-[500px] sm:max-w-[540px] md:max-w-[580px] mb-3 flex items-center justify-between px-3 py-2.5 rounded-2xl bg-gradient-to-r from-[#172033] via-[#0f172a] to-[#172033] border border-[#d4af37]/40 shadow-lg">
@@ -1349,18 +1349,17 @@ const ChessBoard = forwardRef(function ChessBoard({
         )}
 
         {/* ================= 8x8 REALISTIC WOODEN / MARBLE CHESSBOARD ================= */}
-        <div className="relative p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-[#3b2314] via-[#23150c] to-[#120a06] border-[3px] border-[#8a5d3b] shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(212,175,55,0.2)]">
+        <div className="relative w-full max-w-[500px] sm:max-w-[540px] md:max-w-[580px] aspect-square p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-[#3b2314] via-[#23150c] to-[#120a06] border-[3px] border-[#8a5d3b] shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(212,175,55,0.2)]">
           {/* Coordinates Top File Labels */}
-          <div className="flex justify-between px-3 sm:px-4 pb-1 text-[10px] font-bold text-[#c9a785] tracking-widest font-mono">
+          <div className="absolute inset-x-2.5 sm:inset-x-3.5 top-0 grid grid-cols-8 text-[10px] font-bold text-[#c9a785] tracking-widest font-mono">
             {files.map((f) => (
-              <span key={`top-${f}`} className="w-11 sm:w-14 md:w-16 text-center">{f}</span>
+              <span key={`top-${f}`} className="text-center">{f}</span>
             ))}
           </div>
 
-          <div className="relative rounded-lg overflow-hidden border-2 border-[#1c120c] shadow-inner">
+          <div className="absolute inset-2.5 sm:inset-3.5 rounded-lg overflow-hidden border-2 border-[#1c120c] shadow-inner grid grid-cols-8 grid-rows-[repeat(8,minmax(0,1fr))]">
             {ranks.map((rank) => (
-              <div key={rank} className="flex">
-                {files.map((file) => {
+              files.map((file) => {
                   const square = `${file}${rank}`;
                   const colIdx = file.charCodeAt(0) - 97;
                   const rowIdx = 8 - rank;
@@ -1377,7 +1376,7 @@ const ChessBoard = forwardRef(function ChessBoard({
                     <div
                       key={square}
                       onClick={() => handleSquareClick(square)}
-                      className={`w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center relative cursor-pointer select-none transition-all duration-150 ${isKingInDanger
+                      className={`min-w-0 min-h-0 flex items-center justify-center relative cursor-pointer select-none transition-all duration-150 ${isKingInDanger
                           ? 'bg-rose-600/80 ring-4 ring-rose-500 shadow-[0_0_30px_rgba(244,63,94,0.95)] animate-pulse z-20'
                           : isSelected
                             ? 'bg-amber-400/60 ring-2 ring-inset ring-amber-300'
@@ -1437,15 +1436,14 @@ const ChessBoard = forwardRef(function ChessBoard({
                       )}
                     </div>
                   );
-                })}
-              </div>
+                })
             ))}
           </div>
 
           {/* Coordinates Bottom File Labels */}
-          <div className="flex justify-between px-3 sm:px-4 pt-1 text-[10px] font-bold text-[#c9a785] tracking-widest font-mono">
+          <div className="absolute inset-x-2.5 sm:inset-x-3.5 bottom-0 grid grid-cols-8 text-[10px] font-bold text-[#c9a785] tracking-widest font-mono">
             {files.map((f) => (
-              <span key={`bot-${f}`} className="w-11 sm:w-14 md:w-16 text-center">{f}</span>
+              <span key={`bot-${f}`} className="text-center">{f}</span>
             ))}
           </div>
         </div>
